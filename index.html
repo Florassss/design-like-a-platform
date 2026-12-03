@@ -124,12 +124,10 @@ ol.steps .n { font-family: var(--body); font-weight: 600; font-variant-numeric: 
 .gh-star { color: var(--lime); font-size: 13px }
 
 /* Buttons: soft glass lit from above, matching the app (style.md, Buttons). */
-button, .gh-btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border: 0; border-radius: 9px; font: 600 14px/1 var(--body); color: var(--fg); cursor: pointer; text-decoration: none; background: linear-gradient(180deg, rgba(244,244,242,.11), rgba(244,244,242,.04)); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(244,244,242,.10); transition: transform .22s cubic-bezier(.3,1.5,.5,1), background .16s ease, box-shadow .16s ease }
-button:hover, .gh-btn:hover { background: linear-gradient(180deg, rgba(244,244,242,.16), rgba(244,244,242,.07)) }
+button, .gh-btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border: 0; border-radius: 9px; font: 600 14px/1 var(--body); color: var(--fg); cursor: pointer; text-decoration: none; background: linear-gradient(180deg, rgba(180,181,255,.2), rgba(180,181,255,.07)); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(180,181,255,.32); transition: transform .22s cubic-bezier(.3,1.5,.5,1), background .16s ease, box-shadow .16s ease }
+button:hover, .gh-btn:hover { background: linear-gradient(180deg, rgba(180,181,255,.28), rgba(180,181,255,.12)) }
 button.primary { color: var(--ink); background: linear-gradient(180deg, #D4D4FF, #B4B5FF); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 1px rgba(123,123,242,.55), 0 4px 16px rgba(123,123,242,.32) }
 button.primary:hover { background: #D4D4FF; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 1px rgba(123,123,242,.55), 0 6px 20px rgba(123,123,242,.45) }
-.gh-btn { background: linear-gradient(180deg, rgba(180,181,255,.2), rgba(180,181,255,.07)); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(180,181,255,.32) }
-.gh-btn:hover { background: linear-gradient(180deg, rgba(180,181,255,.28), rgba(180,181,255,.11)) }
 button:active, .gh-btn:active { transform: scale(.97) }
 button:focus-visible, .gh-btn:focus-visible { outline: 2px solid var(--you); outline-offset: 2px }
 .panel-bar button { height: 30px; padding: 0 12px; font-size: 13px; border-radius: 8px; flex: none }
