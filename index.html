@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="I'm not a designer. I built the design system like a platform: a spec, one source of truth, a contract test, shared components, an owner and a changelog. A post, an agent skill and a prompt.">
+<meta property="og:title" content="I'm not a designer. I built the design system like a platform.">
+<meta property="og:description" content="A spec, one source of truth, a contract test, shared components, an owner and a changelog. With a skill any coding agent can follow.">
+<meta property="og:image" content="https://florassss.github.io/design-like-a-platform/og.png">
+<meta property="og:url" content="https://florassss.github.io/design-like-a-platform/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://florassss.github.io/design-like-a-platform/og.png">
+<title>Design Like a Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column, the Talkie panel's world — ink ground, indigo for you, lime for the app, one highlighter swatch. */
+:root {
+  --ink: #0C0D0F; --surface: #131417; --raised: #1A1B1F; --track: #232529;
+  --hair: #2E3136; --border: #4A4D54;
+  --fg: #F4F4F2; --fg2: #B9BCC2; --fg3: #8B8F96;
+  --you: #B4B5FF; --you-tint: #1D1C3E; --selection: #34336E; --lime: #DCFC83;
+  --display: "Newsreader", "New York", "Iowan Old Style", Georgia, serif;
+  --body: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+.wrap > *, section, .panel, .install { min-width: 0 }
+body { background: var(--ink); color: var(--fg); font: 15px/1.6 var(--body); -webkit-font-smoothing: antialiased }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 56px 96px; display: grid; gap: 72px }
+.band { height: 6px; background: var(--track); border-radius: 1px }
+.eyebrow { font: 600 11px/1 var(--body); letter-spacing: .11em; text-transform: uppercase; color: var(--fg3) }
+.crumb { font: 600 13px/1 var(--body); display: flex; gap: 7px; align-items: center }
+.crumb .dim { color: var(--fg3); font-weight: 500 } .crumb .sl { color: var(--border); font-weight: 300 }
+.mark-dots { display: inline-flex } .mark-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--you) } .mark-dots i + i { background: var(--lime); margin-left: -3px }
+h1 { font: 400 clamp(38px, 7vw, 60px)/1.04 var(--display); letter-spacing: -.015em; text-wrap: balance; margin: 22px 0 18px }
+h2 { font: 400 30px/1.15 var(--display); letter-spacing: -.01em; margin: 10px 0 8px; text-wrap: balance }
+h3 { font: 600 15px/1.3 var(--body); margin: 0 0 3px }
+mark { background: var(--lime); color: var(--ink); padding: 0 .12em; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+.lede { font-size: 17px; color: var(--fg2); max-width: 60ch; margin: 0 }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px }
+button { font: 600 14px/1 var(--body); cursor: pointer; border-radius: 4px; height: 36px; padding: 0 14px; border: 1px solid var(--border); border-bottom-width: 2px; background: var(--raised); color: var(--fg); transition: transform .14s, background .14s }
+button.primary { background: var(--you); color: var(--ink); border-color: var(--you) var(--you) #7B7BF2 }
+button:hover { background: var(--track) } button.primary:hover { background: #D4D4FF }
+button:active { transform: translateY(1px) scale(.98) }
+button:focus-visible { outline: 2px solid var(--you); outline-offset: 2px }
+.copied { color: var(--lime) !important }
+section > header p { color: var(--fg2); margin: 0; max-width: 62ch }
+ol.steps { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px }
+ol.steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); padding: 14px 0; border-top: 1px solid var(--hair) }
+ol.steps .n { font: 500 12px/1.5 var(--mono); color: var(--you) }
+ol.steps p { margin: 0; color: var(--fg2); font-size: 14px }
+.panel { margin-top: 22px; border: 1px solid var(--hair); border-radius: 8px; background: var(--surface); overflow: hidden }
+.panel-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--hair); background: var(--raised) }
+.panel-bar .meta { font: 12px/1.3 var(--mono); color: var(--fg3); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.panel-bar button { height: 30px; font-size: 13px; flex: none }
+.post { padding: 22px 24px 8px; font: 400 17px/1.6 var(--display); color: var(--fg); max-height: 540px; overflow: auto }
+.post p { margin: 0 0 16px }
+pre { margin: 0; padding: 18px 20px; font: 12.5px/1.65 var(--mono); color: var(--fg2); max-height: 520px; overflow: auto; white-space: pre-wrap; word-break: break-word }
+.prompt { padding: 20px 22px; color: var(--fg); font-size: 15px; line-height: 1.65 }
+.install { margin-top: 14px; display: grid; gap: 8px }
+.install code { display: block; font: 12.5px/1.5 var(--mono); background: var(--ink); border: 1px solid var(--hair); border-radius: 5px; padding: 10px 12px; color: var(--fg2); overflow-x: auto; white-space: pre }
+.install a { color: var(--you) }
+.install p { margin: 0; color: var(--fg2); font-size: 14px }
+footer { color: var(--fg3); font-size: 13px; display: flex; align-items: center; gap: 10px }
+@media (max-width: 620px) {
+  ol.steps { grid-template-columns: minmax(0, 1fr) }
+  .map-row,     .post { padding: 18px 16px 4px; font-size: 16px }
+}
+@media (prefers-reduced-motion: reduce) { button { transition: none } }
+
+.manifest { margin-top: 22px; border: 1px solid var(--hair); border-radius: 8px; background: var(--surface); overflow: hidden }
+.mbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-right: 16px; background: var(--raised); border-bottom: 1px solid var(--hair); height: 40px }
+.mbar .tab { height: 100%; display: flex; align-items: center; padding: 0 16px; font: 500 12.5px var(--mono); color: var(--fg); background: var(--surface); border-right: 1px solid var(--hair); box-shadow: inset 0 2px 0 var(--you) }
+.mbar .ok { font: 500 12px var(--mono); color: var(--lime); white-space: nowrap }
+.manifest pre { margin: 0; padding: 20px 22px 22px; font: 400 14.5px/1.95 var(--mono); color: var(--fg); white-space: pre; overflow-x: auto; max-height: none }
+.manifest .c, .manifest .p { color: var(--fg3) } .manifest .k { color: var(--you) } .manifest .v { color: var(--fg) }
+
+.map { margin-top: 22px; border-radius: 12px; overflow: hidden; background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(180,181,255,.22), 0 24px 60px rgba(0,0,0,.4); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%) }
+.map-wrap { position: relative; isolation: isolate }
+.map-wrap::before { content: ""; position: absolute; z-index: -1; left: -10%; right: 20%; top: 20%; bottom: -10%; background: radial-gradient(closest-side, rgba(123,123,242,.45), transparent); filter: blur(40px) }
+.map-head { display: grid; grid-template-columns: minmax(0, .9fr) 28px minmax(0, 1.4fr); gap: 10px; padding: 12px 18px; border-bottom: 1px solid rgba(180,181,255,.18) }
+.map-head span { font: 600 11px/1 var(--body); letter-spacing: .11em; text-transform: uppercase; color: var(--you) } .map-head span:last-child { color: var(--lime) }
+.map-row { display: grid; grid-template-columns: minmax(0, .9fr) 28px minmax(0, 1.4fr); gap: 10px; align-items: center; padding: 13px 18px; border-top: 1px solid rgba(255,255,255,.06) }
+.map-row:nth-child(2) { border-top: 0 }
+.map-row .k { font: 600 15px/1.35 var(--body); color: var(--you) }
+.map-row .arrow { color: rgba(180,181,255,.55) } .map-row .v { font: 400 15px/1.35 var(--body); color: var(--fg) }
+ol.steps .n { font-family: var(--body); font-weight: 600; font-variant-numeric: tabular-nums }
+
+.dd-loop { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; counter-reset: dd }
+.dd-loop li { position: relative; padding: 14px 14px 14px 16px; border-radius: 10px; background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); box-shadow: inset 0 0 0 1px rgba(180,181,255,.18); color: var(--fg2); font-size: 14px; line-height: 1.45 }
+.dd-loop li::before { counter-increment: dd; content: counter(dd); display: block; font: 600 12px/1 var(--body); color: var(--you); margin-bottom: 8px; font-variant-numeric: tabular-nums }
+.dd-loop b { color: var(--fg); font-weight: 600 }
+.dd-table { margin-top: 18px; border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: inset 0 0 0 1px var(--hair) }
+.dd-head, .dd-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 10px; align-items: center; padding: 12px 18px }
+.dd-head { border-bottom: 1px solid var(--hair) }
+.dd-head span { font: 600 11px/1 var(--body); letter-spacing: .11em; text-transform: uppercase; color: var(--fg3) } .dd-head span:last-child { color: var(--lime) }
+.dd-row + .dd-row { border-top: 1px solid rgba(255,255,255,.06) }
+.dd-n { font: 600 12px var(--body); color: var(--fg3); font-variant-numeric: tabular-nums }
+.dd-from { color: var(--fg2); text-decoration: line-through; text-decoration-color: var(--fg3); text-decoration-thickness: 1px }
+.dd-arrow { color: rgba(180,181,255,.55) } .dd-to { color: var(--fg) }
+@media (max-width: 620px) { .dd-loop { grid-template-columns: repeat(2, minmax(0, 1fr)) } .dd-head, .dd-row { grid-template-columns: 22px minmax(0, 1fr); } .dd-head span:nth-child(3), .dd-head span:nth-child(4), .dd-arrow { display: none } .dd-to { grid-column: 2 } }
+
+.gloss { margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: rgba(180,181,255,.06); box-shadow: inset 0 0 0 1px rgba(180,181,255,.16) }
+.gloss-t { font: 600 11px/1 var(--body); letter-spacing: .11em; text-transform: uppercase; color: var(--you) }
+.gloss dl { margin: 10px 0 0; display: grid; gap: 8px }
+.gloss dl > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px }
+.gloss dt { font-weight: 600; color: var(--fg); font-size: 14px } .gloss dd { margin: 0; color: var(--fg2); font-size: 14px; line-height: 1.5 }
+.dd-cards { margin-top: 18px; display: grid; gap: 10px }
+.dd-card { display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015)); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 1px rgba(180,181,255,.16) }
+.dd-n { font: 600 12px var(--body); color: var(--fg3); font-variant-numeric: tabular-nums }
+.dd-side { margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center }
+.dd-art { height: 56px; border-radius: 8px; background: var(--ink); box-shadow: inset 0 0 0 1px var(--hair); display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 8px; overflow: hidden }
+.dd-side figcaption { font-size: 14px; line-height: 1.35; color: var(--fg) } .dd-side.from figcaption { color: var(--fg2) }
+.dd-side figcaption span { display: block; font: 600 10.5px/1 var(--body); letter-spacing: .11em; text-transform: uppercase; color: var(--fg3); margin-bottom: 5px }
+.dd-side.to figcaption span { color: var(--lime) }
+.dd-arrow { color: rgba(180,181,255,.6); text-align: center }
+.pill-sw { width: 30px; height: 17px; border-radius: 9px; background: #3b82f6; position: relative } .pill-sw i { position: absolute; right: 2px; top: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff } .pill-sw.off { background: #3f3f46 } .pill-sw.off i { left: 2px; right: auto }
+.pick { font: 500 11.5px var(--body); color: var(--fg) } .pick b { color: var(--you); font-size: 8px; vertical-align: 2px } .pick.dim { color: var(--fg3) }
+.nest { width: 70px; height: 40px; border-radius: 8px; border: 1px solid #52525b; padding: 4px; display: grid; gap: 4px } .nest-in { border-radius: 5px; border: 1px solid #52525b }
+.rows { width: 70px; height: 40px; border-radius: 5px; border: 1px solid var(--border); display: grid } .rows i { border-top: 1px solid var(--hair) } .rows i:first-child { border-top: 0 }
+.rad { width: 26px; height: 26px; border: 1.5px solid var(--fg2) } .rad.sm { width: 20px; height: 20px } .rad.xs { width: 14px; height: 14px } .rad.r12 { border-radius: 9px } .rad.r6 { border-radius: 4px } .rad.r3 { border-radius: 2px }
+.dd-side.to .rad { border-color: var(--you) }
+.sw { width: 20px; height: 28px; border-radius: 4px }
+.lines { width: 72px; display: grid; gap: 5px } .lines i { height: 4px; border-radius: 2px; background: var(--fg3) } .lines.c i { justify-self: center } .lines.l i { justify-self: start; background: var(--you) }
+@media (max-width: 620px) { .dd-card { grid-template-columns: 22px minmax(0, 1fr) } .dd-arrow { display: none } .dd-side.to { grid-column: 2 } .gloss dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="crumb"><span class="mark-dots" aria-hidden="true"><i></i><i></i></span><span class="dim">Talkie</span><span class="sl">/</span>Design notes</div>
+    <h1>I'm not a designer. I built the design system <mark>like a platform</mark>.</h1>
+    <p class="lede">A spec, one source of truth, a contract test, shared components and iterative design notes. Every screen is a client. Here's the process as a skill any coding agent can follow, and as a one-paragraph prompt.</p>
+    <div class="actions">
+      <button class="primary" data-copy="skill">Copy SKILL.md</button>
+      <button data-copy="prompt">Copy prompt</button>
+    </div>
+  </header>
+
+  <section aria-labelledby="map-title">
+    <header><span class="eyebrow">The idea</span><h2 id="map-title">Every platform piece has a design twin</h2>
+    <p>Engineers already know how to keep a shared system healthy. Map each habit onto the design and taste turns into rules you can check.</p></header>
+    <div class="map-wrap"><div class="map" role="table" aria-label="Platform pieces and their design-system twins">
+      <div class="map-head" role="row"><span role="columnheader">Platform</span><span></span><span role="columnheader">Design system</span></div>
+      <div class="map-row"><span class="k">Design doc</span><span class="arrow" aria-hidden="true">→</span><span class="v">what it does + 3 references for the vibe</span></div><div class="map-row"><span class="k">Schema</span><span class="arrow" aria-hidden="true">→</span><span class="v">style.md: the allowed values</span></div><div class="map-row"><span class="k">SDK</span><span class="arrow" aria-hidden="true">→</span><span class="v">5 core components</span></div><div class="map-row"><span class="k">Single config</span><span class="arrow" aria-hidden="true">→</span><span class="v">one set of tokens for color, type, space</span></div><div class="map-row"><span class="k">Contract test</span><span class="arrow" aria-hidden="true">→</span><span class="v">fails when screens drift from the tokens</span></div><div class="map-row"><span class="k">CI checks</span><span class="arrow" aria-hidden="true">→</span><span class="v">screenshot + default detector</span></div><div class="map-row"><span class="k">Linter</span><span class="arrow" aria-hidden="true">→</span><span class="v">count sizes, typefaces, colors</span></div><div class="map-row"><span class="k">Changelog</span><span class="arrow" aria-hidden="true">→</span><span class="v">iterative design notes</span></div>
+    </div></div>
+    <div class="gloss" aria-label="Words used here">
+      <span class="gloss-t">Words used here</span>
+      <dl>
+        <div><dt>Tokens</dt><dd>The named style values every screen uses: colors, font sizes, spacing, corner roundness. Change one and every screen follows.</dd></div>
+        <div><dt>Spec</dt><dd>The written rules for what's allowed, kept in one file (style.md).</dd></div>
+        <div><dt>Core components</dt><dd>The few building blocks every screen is made of, like a button or a card.</dd></div>
+        <div><dt>Type scale</dt><dd>The short list of font sizes you allow, each with a job.</dd></div>
+        <div><dt>Radius</dt><dd>How rounded a corner is.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="steps-title">
+    <header><span class="eyebrow">The process</span><h2 id="steps-title">Eight steps, in order</h2>
+    <p>Words come before code, and screenshots before opinions. Loop on the default detector until it comes back empty.</p></header>
+    <ol class="steps"><li><span class="n">01</span><div><h3>What it does, then the vibe</h3><p>Write the product&#x27;s job, then 3 references from different worlds: why each works, what to take or leave.</p></div></li><li><span class="n">02</span><div><h3>A spec that replaces every default</h3><p>Type, color, radius, shadow, spacing and motion. Name colors by meaning.</p></div></li><li><span class="n">03</span><div><h3>5 core components first</h3><p>Button, input, card, nav and dialog, restyled to the tokens. No screen invents its own.</p></div></li><li><span class="n">04</span><div><h3>One source of truth</h3><p>One set of tokens, mirrored in code, with a test that fails on drift.</p></div></li><li><span class="n">05</span><div><h3>Spec, build, screenshot</h3><p>Write each screen in sentences, build it, then look at the running app.</p></div></li><li><span class="n">06</span><div><h3>The default detector</h3><p>List 5 things a template page also has, fix them, and repeat until none are left.</p></div></li><li><span class="n">07</span><div><h3>Count instead of feeling</h3><p>Count font sizes, typefaces and colors, then collapse them to the scale.</p></div></li><li><span class="n">08</span><div><h3>Iterative design notes</h3><p>What changed, what you dropped and why. Redraw the mockup from the code.</p></div></li></ol>
+  </section>
+
+  <section aria-labelledby="dd-title">
+    <header><span class="eyebrow">The key trick</span><h2 id="dd-title">The default detector</h2>
+    <p>Every UI library ships a look: its grey, its corner radius, its pill-shaped toggles. When an AI builds your app, anything you don't specify comes out in that look, and that's why so many apps feel the same. The default detector is a test for it. It turns "feels generic" into a list you can fix.</p></header>
+    <ol class="dd-loop">
+      <li><b>Screenshot</b> the running app, not the code.</li>
+      <li><b>List 5 things</b> a fresh template page would also have.</li>
+      <li><b>Fix each one</b> by applying your spec.</li>
+      <li><b>Repeat</b> until you can't find 5.</li>
+    </ol>
+    <div class="dd-cards"><div class="dd-card"><span class="dd-n">01</span>
+        <figure class="dd-side from"><div class="dd-art"><span class="pill-sw"><i></i></span><span class="pill-sw off"><i></i></span></div><figcaption><span>Default</span>Pill-shaped toggles</figcaption></figure>
+        <span class="dd-arrow" aria-hidden="true">→</span>
+        <figure class="dd-side to"><div class="dd-art"><span class="pick"><b>●</b> On</span><span class="pick dim">Off</span></div><figcaption><span>Spec</span>A dot by the chosen option</figcaption></figure>
+      </div><div class="dd-card"><span class="dd-n">02</span>
+        <figure class="dd-side from"><div class="dd-art"><span class="nest"><span class="nest-in"></span><span class="nest-in"></span></span></div><figcaption><span>Default</span>Cards inside cards</figcaption></figure>
+        <span class="dd-arrow" aria-hidden="true">→</span>
+        <figure class="dd-side to"><div class="dd-art"><span class="rows"><i></i><i></i><i></i></span></div><figcaption><span>Spec</span>Rows inside one card</figcaption></figure>
+      </div><div class="dd-card"><span class="dd-n">03</span>
+        <figure class="dd-side from"><div class="dd-art"><span class="rad r12"></span><span class="rad r12 sm"></span><span class="rad r12 xs"></span></div><figcaption><span>Default</span>The same radius on everything</figcaption></figure>
+        <span class="dd-arrow" aria-hidden="true">→</span>
+        <figure class="dd-side to"><div class="dd-art"><span class="rad r12"></span><span class="rad r6 sm"></span><span class="rad r3 xs"></span></div><figcaption><span>Spec</span>A radius for each job</figcaption></figure>
+      </div><div class="dd-card"><span class="dd-n">04</span>
+        <figure class="dd-side from"><div class="dd-art"><span class="sw" style="background:#808080"></span><span class="sw" style="background:#a3a3a3"></span><span class="sw" style="background:#4d4d4d"></span></div><figcaption><span>Default</span>The library's grey</figcaption></figure>
+        <span class="dd-arrow" aria-hidden="true">→</span>
+        <figure class="dd-side to"><div class="dd-art"><span class="sw" style="background:#8B8F96"></span><span class="sw" style="background:#B9BCC2"></span><span class="sw" style="background:#4A4D54"></span></div><figcaption><span>Spec</span>Greys tinted toward your accent</figcaption></figure>
+      </div><div class="dd-card"><span class="dd-n">05</span>
+        <figure class="dd-side from"><div class="dd-art"><span class="lines c"><i style="width:70%"></i><i style="width:90%"></i><i style="width:50%"></i></span></div><figcaption><span>Default</span>Everything centered</figcaption></figure>
+        <span class="dd-arrow" aria-hidden="true">→</span>
+        <figure class="dd-side to"><div class="dd-art"><span class="lines l"><i style="width:70%"></i><i style="width:90%"></i><i style="width:50%"></i></span></div><figcaption><span>Spec</span>One shared left edge</figcaption></figure>
+      </div></div>
+  </section>
+
+  <section aria-labelledby="skill-title">
+    <header><span class="eyebrow">Use it</span><h2 id="skill-title">The skill</h2>
+    <p>Put it in a GitHub repo, or drop it into your own skills folder so Claude Code picks it up whenever you ask for design work.</p></header>
+    <div class="panel">
+      <div class="panel-bar"><span class="meta">design-system-for-non-designers/SKILL.md</span><button data-copy="skill">Copy file</button></div>
+      <pre id="skill-text">---
+name: design-system-for-non-designers
+description: Build a design system like a platform, even if you are not a designer. Use when asked to design or restyle an app, set up a theme or design system, add a screen or component that must match the rest, or fix a UI that feels off or generic.
+---
+
+# Design like a platform
+
+Treat the design system like a platform, not a coat of paint. It has:
+
+- a spec
+- one source of truth with a test
+- shared components that every screen uses
+- iterative design notes
+
+Screens are clients of the platform. Every visual decision traces back to the
+spec, never to taste in the moment.
+
+| Platform | Design system |
+| --- | --- |
+| Design doc | what it does + 3 references for the vibe |
+| Schema | style.md: the allowed values |
+| SDK | 5 core components |
+| Single config | one set of tokens for color, type, space |
+| Contract test | fails when screens drift from the tokens |
+| CI checks | screenshot + default detector |
+| Linter | count sizes, typefaces, colors |
+| Changelog | iterative design notes |
+
+## Steps
+
+1. **Describe what it does, then the vibe.** Write the product&#x27;s job in a few
+   sentences. Then pick 3 references from different worlds, and for each one
+   write why it works and what to take or leave. The builder only gets the
+   words.
+2. **Write `style.md` to replace every default:** type, color, radius, shadow,
+   spacing and motion. Give each one small scale, name colors by meaning
+   instead of by hex, and note which library default each token replaces.
+3. **Ship 5 core components first:** button, input, card, nav and dialog. Start
+   from real component code and restyle it to the tokens. No screen invents its
+   own. A new part goes into the shared set before any feature uses it.
+4. **Keep one source of truth.** One set of tokens, mirrored in code as named
+   roles, with a test that fails when they drift apart.
+5. **Spec, build, screenshot.** Write each screen in sentences, build it, then
+   look at the running app.
+6. **Run the default detector.** Every UI library ships a look, and anything
+   you don&#x27;t specify comes out in it. So look at the screenshot and list 5
+   things a fresh template page also has. Fix each one per the spec, take a new
+   screenshot, and repeat until you can&#x27;t find 5. Common ones:
+   - pill-shaped toggles → a dot by the chosen option
+   - cards inside cards → rows inside one card
+   - the same radius on everything → a radius for each role
+   - the library&#x27;s grey → greys tinted toward your accent
+   - everything centered → one shared left edge
+7. **Count instead of feeling.** When something feels off, count font sizes,
+   typefaces, radii and colors, collapse them to the scale, and replace
+   literals with tokens.
+8. **Keep iterative design notes.** Write down what changed, what you dropped
+   and why. After building, redraw the mockup from the code.
+
+## Rules
+
+- Views never contain literal colors, sizes or radii. They use tokens only.
+- Every screen is built from the shared components.
+- Change a rule on purpose, in `style.md` and the code together.
+- When something &quot;looks weird&quot;, name the concrete cause, fix it, and say which
+  rule the fix follows.
+- Nothing is done until it has been seen running.
+</pre>
+    </div>
+    <div class="install">
+      <p>To install it for Claude Code, save the file here, or <a href="design-system-for-non-designers/SKILL.md">open the raw file</a>:</p>
+      <code>~/.claude/skills/design-system-for-non-designers/SKILL.md</code>
+    </div>
+  </section>
+
+  <section aria-labelledby="prompt-title">
+    <header><span class="eyebrow">No setup</span><h2 id="prompt-title">Or just paste this prompt</h2>
+    <p>The same process in one paragraph, for any coding agent.</p></header>
+    <div class="panel">
+      <div class="panel-bar"><span class="meta">prompt · one paragraph</span><button data-copy="prompt">Copy prompt</button></div>
+      <div class="prompt" id="prompt-text">Treat this app&#x27;s design system like a platform. Write what the product does, then describe 3 references for the vibe: why each works, and what to take or leave. Write style.md to replace every default (type, color named by meaning, radius, shadow, spacing, motion), with one small scale each. Build 5 core components (button, input, card, nav, dialog) from real component code, restyled to the tokens, and use only those. Keep one set of tokens, mirrored in code, with a test that fails on drift. For each screen: spec it in sentences, build it, screenshot it, then list 5 things a default template page also has and fix them until none are left. When it feels off, count sizes, typefaces and colors and collapse them to the scale. Keep iterative design notes, and redraw the mockup from the code.</div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"></div>
+  <footer><span class="mark-dots" aria-hidden="true"><i></i><i></i></span>This page and its diagrams are built with the system they describe: one spec, one set of tokens, the same components.</footer>
+</div>
+
+<textarea id="src-skill" hidden>---
+name: design-system-for-non-designers
+description: Build a design system like a platform, even if you are not a designer. Use when asked to design or restyle an app, set up a theme or design system, add a screen or component that must match the rest, or fix a UI that feels off or generic.
+---
+
+# Design like a platform
+
+Treat the design system like a platform, not a coat of paint. It has:
+
+- a spec
+- one source of truth with a test
+- shared components that every screen uses
+- iterative design notes
+
+Screens are clients of the platform. Every visual decision traces back to the
+spec, never to taste in the moment.
+
+| Platform | Design system |
+| --- | --- |
+| Design doc | what it does + 3 references for the vibe |
+| Schema | style.md: the allowed values |
+| SDK | 5 core components |
+| Single config | one set of tokens for color, type, space |
+| Contract test | fails when screens drift from the tokens |
+| CI checks | screenshot + default detector |
+| Linter | count sizes, typefaces, colors |
+| Changelog | iterative design notes |
+
+## Steps
+
+1. **Describe what it does, then the vibe.** Write the product&#x27;s job in a few
+   sentences. Then pick 3 references from different worlds, and for each one
+   write why it works and what to take or leave. The builder only gets the
+   words.
+2. **Write `style.md` to replace every default:** type, color, radius, shadow,
+   spacing and motion. Give each one small scale, name colors by meaning
+   instead of by hex, and note which library default each token replaces.
+3. **Ship 5 core components first:** button, input, card, nav and dialog. Start
+   from real component code and restyle it to the tokens. No screen invents its
+   own. A new part goes into the shared set before any feature uses it.
+4. **Keep one source of truth.** One set of tokens, mirrored in code as named
+   roles, with a test that fails when they drift apart.
+5. **Spec, build, screenshot.** Write each screen in sentences, build it, then
+   look at the running app.
+6. **Run the default detector.** Every UI library ships a look, and anything
+   you don&#x27;t specify comes out in it. So look at the screenshot and list 5
+   things a fresh template page also has. Fix each one per the spec, take a new
+   screenshot, and repeat until you can&#x27;t find 5. Common ones:
+   - pill-shaped toggles → a dot by the chosen option
+   - cards inside cards → rows inside one card
+   - the same radius on everything → a radius for each role
+   - the library&#x27;s grey → greys tinted toward your accent
+   - everything centered → one shared left edge
+7. **Count instead of feeling.** When something feels off, count font sizes,
+   typefaces, radii and colors, collapse them to the scale, and replace
+   literals with tokens.
+8. **Keep iterative design notes.** Write down what changed, what you dropped
+   and why. After building, redraw the mockup from the code.
+
+## Rules
+
+- Views never contain literal colors, sizes or radii. They use tokens only.
+- Every screen is built from the shared components.
+- Change a rule on purpose, in `style.md` and the code together.
+- When something &quot;looks weird&quot;, name the concrete cause, fix it, and say which
+  rule the fix follows.
+- Nothing is done until it has been seen running.
+</textarea>
+<textarea id="src-prompt" hidden>Treat this app&#x27;s design system like a platform. Write what the product does, then describe 3 references for the vibe: why each works, and what to take or leave. Write style.md to replace every default (type, color named by meaning, radius, shadow, spacing, motion), with one small scale each. Build 5 core components (button, input, card, nav, dialog) from real component code, restyled to the tokens, and use only those. Keep one set of tokens, mirrored in code, with a test that fails on drift. For each screen: spec it in sentences, build it, screenshot it, then list 5 things a default template page also has and fix them until none are left. When it feels off, count sizes, typefaces and colors and collapse them to the scale. Keep iterative design notes, and redraw the mockup from the code.</textarea>
+<script>
+const sources = { skill: document.getElementById("src-skill").value, prompt: document.getElementById("src-prompt").value };
+function selectFallback(kind) {
+  const target = kind === "prompt" ? document.getElementById("prompt-text") : document.getElementById("skill-text");
+  const range = document.createRange(); range.selectNodeContents(target);
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+}
+document.querySelectorAll("[data-copy]").forEach(button => {
+  const label = button.textContent;
+  button.addEventListener("click", () => {
+    const kind = button.dataset.copy;
+    const done = text => { button.textContent = text; button.classList.add("copied"); setTimeout(() => { button.textContent = label; button.classList.remove("copied"); }, 1600); };
+    try {
+      navigator.clipboard.writeText(sources[kind]).then(() => done("Copied"), () => { selectFallback(kind); done("Selected, press ⌘C"); });
+    } catch (error) { selectFallback(kind); done("Selected, press ⌘C"); }
+  });
+});
+</script>
+
+</body>
+</html>
