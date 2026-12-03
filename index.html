@@ -41,11 +41,6 @@ h3 { font: 600 15px/1.3 var(--body); margin: 0 0 3px }
 mark { background: var(--lime); color: var(--ink); padding: 0 .12em; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone }
 .lede { font-size: 17px; color: var(--fg2); max-width: 60ch; margin: 0 }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px }
-button { font: 600 14px/1 var(--body); cursor: pointer; border-radius: 4px; height: 36px; padding: 0 14px; border: 1px solid var(--border); border-bottom-width: 2px; background: var(--raised); color: var(--fg); transition: transform .14s, background .14s }
-button.primary { background: var(--you); color: var(--ink); border-color: var(--you) var(--you) #7B7BF2 }
-button:hover { background: var(--track) } button.primary:hover { background: #D4D4FF }
-button:active { transform: translateY(1px) scale(.98) }
-button:focus-visible { outline: 2px solid var(--you); outline-offset: 2px }
 .copied { color: var(--lime) !important }
 section > header p { color: var(--fg2); margin: 0; max-width: 62ch }
 ol.steps { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px }
@@ -55,7 +50,6 @@ ol.steps p { margin: 0; color: var(--fg2); font-size: 14px }
 .panel { margin-top: 22px; border: 1px solid var(--hair); border-radius: 8px; background: var(--surface); overflow: hidden }
 .panel-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--hair); background: var(--raised) }
 .panel-bar .meta { font: 12px/1.3 var(--mono); color: var(--fg3); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.panel-bar button { height: 30px; font-size: 13px; flex: none }
 .post { padding: 22px 24px 8px; font: 400 17px/1.6 var(--display); color: var(--fg); max-height: 540px; overflow: auto }
 .post p { margin: 0 0 16px }
 pre { margin: 0; padding: 18px 20px; font: 12.5px/1.65 var(--mono); color: var(--fg2); max-height: 520px; overflow: auto; white-space: pre-wrap; word-break: break-word }
@@ -127,12 +121,19 @@ ol.steps .n { font-family: var(--body); font-weight: 600; font-variant-numeric: 
 .lines { width: 72px; display: grid; gap: 5px } .lines i { height: 4px; border-radius: 2px; background: var(--fg3) } .lines.c i { justify-self: center } .lines.l i { justify-self: start; background: var(--you) }
 @media (max-width: 620px) { .dd-card { grid-template-columns: 22px minmax(0, 1fr) } .dd-arrow { display: none } .dd-side.to { grid-column: 2 } .gloss dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px } }
 
-.gh-btn { box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 4px; border: 1px solid rgba(180,181,255,.45); border-bottom: 2px solid #7B7BF2; text-decoration: none; font: 600 14px/1 var(--body); color: var(--fg); background: var(--you-tint); transition: transform .14s, background .14s }
-.gh-btn:hover { background: #26254F }
-.gh-btn svg { flex: none }
-.gh-btn:active { transform: translateY(1px) scale(.98) }
-.gh-btn:focus-visible { outline: 2px solid var(--you); outline-offset: 2px }
 .gh-star { color: var(--lime); font-size: 13px }
+
+/* Buttons: soft glass lit from above, matching the app (style.md, Buttons). */
+button, .gh-btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border: 0; border-radius: 9px; font: 600 14px/1 var(--body); color: var(--fg); cursor: pointer; text-decoration: none; background: linear-gradient(180deg, rgba(244,244,242,.11), rgba(244,244,242,.04)); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(244,244,242,.10); transition: transform .22s cubic-bezier(.3,1.5,.5,1), background .16s ease, box-shadow .16s ease }
+button:hover, .gh-btn:hover { background: linear-gradient(180deg, rgba(244,244,242,.16), rgba(244,244,242,.07)) }
+button.primary { color: var(--ink); background: linear-gradient(180deg, #D4D4FF, #B4B5FF); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 1px rgba(123,123,242,.55), 0 4px 16px rgba(123,123,242,.32) }
+button.primary:hover { background: #D4D4FF; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 1px rgba(123,123,242,.55), 0 6px 20px rgba(123,123,242,.45) }
+.gh-btn { background: linear-gradient(180deg, rgba(180,181,255,.2), rgba(180,181,255,.07)); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(180,181,255,.32) }
+.gh-btn:hover { background: linear-gradient(180deg, rgba(180,181,255,.28), rgba(180,181,255,.11)) }
+button:active, .gh-btn:active { transform: scale(.97) }
+button:focus-visible, .gh-btn:focus-visible { outline: 2px solid var(--you); outline-offset: 2px }
+.panel-bar button { height: 30px; padding: 0 12px; font-size: 13px; border-radius: 8px; flex: none }
+@media (prefers-reduced-motion: reduce) { button, .gh-btn { transition: background .12s ease } button:active, .gh-btn:active { transform: none } }
 </style>
 </head>
 <body>
